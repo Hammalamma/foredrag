@@ -246,6 +246,27 @@ h3 { font-weight: 800; font-size: 23px; line-height: 1.2; letter-spacing: -0.01e
 .zh-stor { font-size: clamp(36px, 5vw, 64px); font-weight: 900; color: var(--rød); white-space: nowrap; line-height: 1; }
 .video-kort p { margin: 0 0 16px; color: #3b3832; }
 
+/* Mine tre videoer: den brede til venstre, de to lodrette ved siden af (samme højde) */
+.videoer {
+  display: grid;
+  grid-template-columns: 3.16fr 1fr 1fr;
+  gap: 16px;
+  margin-top: 24px;
+  align-items: start;
+}
+.videoer figure { margin: 0; }
+.videoer video {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  display: block;
+  background: var(--blæk);
+  border-radius: 10px;
+}
+.videoer .video-bred video { aspect-ratio: 16 / 9; }
+.videoer figcaption { font-size: 15px; color: var(--grå); margin-top: 10px; line-height: 1.45; }
+.videoer figcaption b { color: var(--blæk); }
+
 /* ---------- SKREVET AF MIG ---------- */
 .artikler { list-style: none; padding: 0; margin: 0; max-width: 860px; }
 .artikler li { padding: 20px 0; border-bottom: 1px solid rgba(0,0,0,0.15); }
@@ -294,6 +315,8 @@ h3 { font-weight: 800; font-size: 23px; line-height: 1.2; letter-spacing: -0.01e
   .tal li { padding: 16px 0; }
   .sektion-top { flex-direction: column; align-items: flex-start; }
   .video-kort { flex-direction: column; align-items: flex-start; }
+  .videoer { grid-template-columns: 1fr 1fr; }
+  .videoer .video-bred { grid-column: 1 / -1; }   /* på mobil: den brede øverst, de to lodrette under */
 }
 @media (max-width: 480px) {
   .galleri { grid-template-columns: 1fr; }
