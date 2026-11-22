@@ -417,3 +417,26 @@ footer a { color: var(--blæk); }
 @media (max-width: 600px) {
   .station { padding-left: 34px; }
 }
+
+/* Stedet over billedteksten */
+.polaroid .sted {
+  display: block;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 11px;
+  color: var(--rød);
+  margin-bottom: 4px;
+}
+
+/* Knapper til videoerne */
+.video-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.video-links a {
+  font-weight: 800;
+  color: var(--blæk);
+  background: var(--gul);
+  text-decoration: none;
+  padding: 8px 16px;
+  transition: transform 0.15s;
+}
+.video-links a:hover { transform: rotate(-2deg) scale(1.05); }
