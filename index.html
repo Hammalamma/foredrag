@@ -3,207 +3,187 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Anders Vithner Holm · 河伟岸 · Oplæg om Kina</title>
+  <title>Anders Vithner Holm · Oplæg om Kina</title>
   <meta name="description" content="Oplæg om Kina for gymnasier, virksomheder og foreninger – med faglighed fra kinastudier og Udenrigsministeriet og historier fra fire måneder på rejse.">
 
   <!-- Skrifttyper fra Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;600&display=swap">
-  <!-- Kinesisk skrift – vi henter KUN de tegn, vi bruger (så filen bliver lille) -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@700;900&text=%E6%B2%B3%E4%BC%9F%E5%B2%B8%E4%B8%8B%E4%B8%80%E7%AB%99%E7%BB%88%E7%82%B9%E6%88%91%E4%BC%9A%E8%AF%B4%E4%B8%AD%E6%96%87%E5%B0%8F%E7%BA%A2%E4%B9%A6&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..700&display=swap">
+  <!-- Kinesisk skrift – vi henter KUN de tegn, vi bruger -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;900&text=%E6%B2%B3%E4%BC%9F%E5%B2%B8%E6%88%91%E4%BC%9A%E8%AF%B4%E4%B8%AD%E6%96%87%E5%B0%8F%E7%BA%A2%E4%B9%A6&display=swap">
 
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- ===================== METROLINJEN ØVERST (menu) ===================== -->
-  <nav class="metro" aria-label="Menu">
-    <a class="metro-logo" href="#start">河伟岸</a>
-    <ol class="metro-linje">
-      <li><a href="#start"><span class="stop"></span>Start</a></li>
-      <li><a href="#oplaeg"><span class="stop"></span>Oplæg</a></li>
-      <li><a href="#om"><span class="stop"></span>Om mig</a></li>
-      <li><a href="#rejsen"><span class="stop"></span>Rejsen</a></li>
-      <li><a href="#skrevet"><span class="stop"></span>Skrevet</a></li>
-      <li><a href="#book"><span class="stop"></span>Book</a></li>
-    </ol>
-  </nav>
+  <!-- ===================== TOPLINJEN ===================== -->
+  <header class="top">
+    <a class="logo" href="index.html">Anders Vithner Holm <span class="zh">河伟岸</span></a>
+    <nav class="menu">
+      <a href="#oplaeg">Oplæg</a>
+      <a href="#om">Om mig</a>
+      <a href="nyheder.html">Nyheder</a>
+      <a class="knap knap-lille" href="#book">Book mig</a>
+    </nav>
+  </header>
+
+  <!-- ===================== FORSIDEN (stort portræt) ===================== -->
+  <section class="hero">
+    <div class="hero-tekst">
+      <h1>Anders Vithner Holm</h1>
+      <p class="hero-zh"><span class="zh">河伟岸</span> Hé Wěi'àn</p>
+      <p class="hero-overskrift">Vil du forstå supermagten i øst?</p>
+      <p class="hero-indledning">
+        Oplæg om Kina – med fagligheden fra kinastudier og Udenrigsministeriet,
+        og historierne fra fire måneder på farten.
+      </p>
+      <div class="knapper">
+        <a class="knap" href="#book">Book et oplæg</a>
+        <a class="knap knap-kant" href="#oplaeg">Se oplæggene</a>
+      </div>
+    </div>
+    <div class="hero-billede">
+      <img src="billeder/portraet.jpg" alt="Portræt af Anders Vithner Holm">
+    </div>
+  </section>
 
   <main>
 
-    <!-- ===================== STATION 01: START ===================== -->
-    <section id="start" class="station" style="--linje: var(--rød)">
-      <div class="start-tekst">
-        <p class="skilt-lille">Linje 1 · Station 01 · Start</p>
+    <!-- ===================== OPLÆG ===================== -->
+    <section id="oplaeg" class="sektion">
+      <p class="etiket">Oplæg</p>
+      <h2>Tre veje ind i Kina</h2>
+      <p class="sektion-intro">Vælg ét – eller tag dem alle. Til gymnasieklasser, teams i virksomheder og foreninger.</p>
 
-        <h1 class="navn">Anders<br>Vithner<br>Holm</h1>
-
-        <div class="stationsskilt">
-          <span class="kinesisk">河伟岸</span>
-          <span class="pinyin">Hé Wěi'àn</span>
-        </div>
-
-        <p class="overskrift">Vil du forstå supermagten i øst?</p>
-        <p class="indledning">
-          Oplæg om Kina – med fagligheden fra kinastudier og Udenrigsministeriet,
-          og historierne fra fire måneder på farten.
-        </p>
-
-        <div class="knapper">
-          <a class="knap knap-fyldt" href="mailto:andersvithner@hotmail.com?subject=Booking%20af%20opl%C3%A6g">Book et oplæg →</a>
-          <a class="knap" href="#oplaeg">Se oplæggene ↓</a>
-        </div>
-      </div>
-
-      <figure class="polaroid portraet">
-        <img src="billeder/portraet.jpg" alt="Portræt af Anders Vithner Holm">
-        <figcaption>Det eneste billede, hvor jeg ikke står foran et tempel.</figcaption>
-      </figure>
-      <a class="naeste" href="#oplaeg"><span class="zh">下一站</span> Næste station: Oplæg</a>
-    </section>
-
-    <!-- ===================== STATION 02: OPLÆG ===================== -->
-    <section id="oplaeg" class="station" style="--linje: var(--blå)">
-      <p class="skilt-lille">Linje 2 · Station 02</p>
-      <h2>Oplæg</h2>
-      <p class="sektion-intro">Tre ruter ind i Kina. Vælg én – eller tag hele turen.</p>
-
-      <div class="billetter">
-        <article class="billet" style="--farve: var(--gul)">
-          <span class="linjenummer">1</span>
+      <div class="kort-raekke">
+        <article class="kort" style="--farve: var(--gul); --tone: var(--gul-lys)">
+          <p class="kort-nr">01</p>
           <h3>Kinas unges syn på Kinas unge</h3>
           <p>Et rejseoplæg med øje for de store tendenser – men fortalt gennem unikke historier fra de unge, jeg mødte undervejs.</p>
-          <a class="billet-link" href="mailto:andersvithner@hotmail.com?subject=Booking%3A%20Kinas%20unges%20syn%20p%C3%A5%20Kinas%20unge">Book dette oplæg →</a>
+          <a href="mailto:andersvithner@hotmail.com?subject=Booking%3A%20Kinas%20unges%20syn%20p%C3%A5%20Kinas%20unge">Book dette oplæg →</a>
         </article>
 
-        <article class="billet" style="--farve: var(--rød)">
-          <span class="linjenummer">2</span>
+        <article class="kort" style="--farve: var(--rød); --tone: var(--rød-lys)">
+          <p class="kort-nr">02</p>
           <h3>Kinas rolle i den geopolitiske verden</h3>
           <p>Politik og nutid: Taiwan, Kina–USA og Kina–Rusland. Hvor står Kina – og hvorfor?</p>
-          <a class="billet-link" href="mailto:andersvithner@hotmail.com?subject=Booking%3A%20Kinas%20rolle%20i%20den%20geopolitiske%20verden">Book dette oplæg →</a>
+          <a href="mailto:andersvithner@hotmail.com?subject=Booking%3A%20Kinas%20rolle%20i%20den%20geopolitiske%20verden">Book dette oplæg →</a>
         </article>
 
-        <article class="billet" style="--farve: var(--grøn)">
-          <span class="linjenummer">3</span>
+        <article class="kort" style="--farve: var(--grøn); --tone: var(--grøn-lys)">
+          <p class="kort-nr">03</p>
           <h3>Kinas fortid i Kinas nutid</h3>
           <p>Forstå Kinas politiske mål og strategi i dag ud fra historien. Fordi Kina sjældent glemmer.</p>
-          <a class="billet-link" href="mailto:andersvithner@hotmail.com?subject=Booking%3A%20Kinas%20fortid%20i%20Kinas%20nutid">Book dette oplæg →</a>
+          <a href="mailto:andersvithner@hotmail.com?subject=Booking%3A%20Kinas%20fortid%20i%20Kinas%20nutid">Book dette oplæg →</a>
         </article>
       </div>
-
-      <p class="maalgruppe">Til gymnasieklasser · teams i virksomheder · foreninger</p>
-      <a class="naeste" href="#om"><span class="zh">下一站</span> Næste station: Om mig</a>
     </section>
 
-    <!-- ===================== STATION 03: OM MIG ===================== -->
-    <section id="om" class="station" style="--linje: var(--gul)">
-      <p class="skilt-lille">Linje 3 · Station 03</p>
-      <h2>Om mig</h2>
-
-      <div class="om-tekst">
-        <p class="stor-tekst">
-          Jeg har læst om Kina, arbejdet med Kina og rejst rundt i Kina.
-          Nu formidler jeg det – så det giver mening, også for dem, der aldrig har været der.
-        </p>
-        <p>
-          Jeg har en bachelor i kinastudier fra Københavns Universitet og næsten to års erfaring
-          fra Udenrigsministeriet, hvor jeg også holdt oplæg for gymnasieklasser.
-          Siden har jeg holdt oplæg som freelancer om kinesisk politik, strategi og ungdomskultur.
-        </p>
-        <p>
-          Og så taler jeg kinesisk. Nok til at bestille mad, diskutere politik og blive grinet lidt af
-          på kinesiske sociale medier.
-        </p>
+    <!-- ===================== OM MIG (farvet blok) ===================== -->
+    <section id="om" class="blok blok-blå">
+      <div class="sektion">
+        <p class="etiket">Om mig</p>
+        <h2>Jeg har læst om Kina, arbejdet med Kina og rejst rundt i Kina</h2>
+        <div class="om-kolonner">
+          <div>
+            <p class="stor-tekst">Nu formidler jeg det – så det giver mening, også for dem, der aldrig har været der.</p>
+          </div>
+          <div>
+            <p>Jeg har en bachelor i kinastudier fra Københavns Universitet og næsten to års erfaring fra Udenrigsministeriet, hvor jeg også holdt oplæg for gymnasieklasser. Siden har jeg holdt oplæg som freelancer om kinesisk politik, strategi og ungdomskultur.</p>
+            <p>Og så taler jeg kinesisk. Nok til at bestille mad, diskutere politik og blive grinet lidt af på kinesiske sociale medier.</p>
+          </div>
+        </div>
+        <ul class="tal">
+          <li><b>4</b><span>måneder på rejse i Kina</span></li>
+          <li><b>~2</b><span>år i Udenrigsministeriet</span></li>
+          <li><b>1</b><span>bachelor i kinastudier, KU</span></li>
+        </ul>
       </div>
-
-      <ul class="tal">
-        <li><b>4</b><span>måneder på rejse i Kina</span></li>
-        <li><b>~2</b><span>år i Udenrigsministeriet</span></li>
-        <li><b>1</b><span>bachelor i kinastudier, KU</span></li>
-      </ul>
-      <a class="naeste" href="#rejsen"><span class="zh">下一站</span> Næste station: Rejsen</a>
     </section>
 
-    <!-- ===================== STATION 04: REJSEN ===================== -->
-    <section id="rejsen" class="station" style="--linje: var(--grøn)">
-      <p class="skilt-lille">Linje 4 · Station 04</p>
-      <h2>Rejsen</h2>
-      <p class="sektion-intro">Fire måneder, mange tog, endnu flere dumplings.</p>
+    <!-- ===================== SENESTE NYT ===================== -->
+    <section id="nyt" class="sektion">
+      <div class="sektion-top">
+        <div>
+          <p class="etiket">Seneste nyt</p>
+          <h2>Hvad sker der?</h2>
+        </div>
+        <a class="pil-link" href="nyheder.html">Alle nyheder →</a>
+      </div>
+      <div class="nyheder" id="nyheder-forside"></div>
+    </section>
+
+    <!-- ===================== FRA REJSEN ===================== -->
+    <section id="rejsen" class="sektion">
+      <p class="etiket">Fra rejsen</p>
+      <h2>Fire måneder, mange tog, endnu flere dumplings</h2>
 
       <div class="galleri">
-        <figure class="polaroid">
+        <figure style="--farve: var(--rød)">
           <img src="billeder/frokost.jpg" alt="Frokost ved et stort bord udendørs med nye venner i det vestlige Guangxi" loading="lazy">
-          <figcaption><span class="sted">Vestlige Guangxi</span>Jeg forstod 70 % af samtalen og 100 % af maden.</figcaption>
+          <figcaption><b>Vestlige Guangxi.</b> Jeg forstod 70 % af samtalen og 100 % af maden.</figcaption>
         </figure>
-        <figure class="polaroid">
+        <figure style="--farve: var(--grøn)">
           <img src="billeder/pagode.jpg" alt="Anders foran en pagode og kalkstensbjerge ved en flod i Jingxi, Guangxi" loading="lazy">
-          <figcaption><span class="sted">Jingxi · Guangxi</span>Bjergene stod stille. Det gjorde jeg også, til sidst.</figcaption>
+          <figcaption><b>Jingxi, Guangxi.</b> Bjergene stod stille. Det gjorde jeg også, til sidst.</figcaption>
         </figure>
-        <figure class="polaroid">
+        <figure style="--farve: var(--blå)">
           <img src="billeder/tempel-hund.jpg" alt="En hund sover i solen foran et tempel i Litang, Sichuan" loading="lazy">
-          <figcaption><span class="sted">Litang · Sichuan</span>Templet var imponerende. Hunden var ikke imponeret.</figcaption>
+          <figcaption><b>Litang, Sichuan.</b> Templet var imponerende. Hunden var ikke imponeret.</figcaption>
         </figure>
-        <figure class="polaroid">
+        <figure style="--farve: var(--gul)">
           <img src="billeder/gammel-by.jpg" alt="Anders i en gammel by med stenhuse uden for Beijing" loading="lazy">
-          <figcaption><span class="sted">Uden for Beijing</span>Gamle mure, ny trøje.</figcaption>
+          <figcaption><b>Uden for Beijing.</b> Gamle mure, ny trøje.</figcaption>
         </figure>
       </div>
 
       <div class="video-kort">
-        <span class="zh-stor">我会说中文</span>
+        <span class="zh zh-stor">我会说中文</span>
         <div>
           <h3>Ja, jeg taler kinesisk</h3>
           <p>Jeg lægger videoer op på <span class="zh">小红书</span> (Rednote) – på kinesisk, til kinesere.</p>
-          <div class="video-links">
-            <a href="https://www.rednote.com/discovery/item/6a0322680000000006020afa?xsec_token=ABc6HcgxBA4MueWmj7TZodj1GQD-f1P2-c8WH6kPcsxkk=&amp;xsec_source=pc_user" target="_blank" rel="noopener">Se video 1 →</a>
-            <a href="https://www.rednote.com/discovery/item/69f6d79a0000000023006fef?xsec_token=ABvBWrLFnErs7JiN7Cy2s6ZvTmUeB2cHBFIkFJ3ermyoc=&amp;xsec_source=pc_user" target="_blank" rel="noopener">Se video 2 →</a>
+          <div class="knapper">
+            <a class="knap knap-lille" href="https://www.rednote.com/discovery/item/6a0322680000000006020afa?xsec_token=ABc6HcgxBA4MueWmj7TZodj1GQD-f1P2-c8WH6kPcsxkk=&amp;xsec_source=pc_user" target="_blank" rel="noopener">Se video 1</a>
+            <a class="knap knap-lille" href="https://www.rednote.com/discovery/item/69f6d79a0000000023006fef?xsec_token=ABvBWrLFnErs7JiN7Cy2s6ZvTmUeB2cHBFIkFJ3ermyoc=&amp;xsec_source=pc_user" target="_blank" rel="noopener">Se video 2</a>
           </div>
         </div>
       </div>
-
-      <a class="naeste" href="#skrevet"><span class="zh">下一站</span> Næste station: Skrevet af mig</a>
     </section>
 
-    <!-- ===================== STATION 05: SKREVET ===================== -->
-    <section id="skrevet" class="station" style="--linje: var(--lilla)">
-      <p class="skilt-lille">Linje 5 · Station 05</p>
-      <h2>Skrevet af mig</h2>
-
+    <!-- ===================== SKREVET AF MIG ===================== -->
+    <section id="skrevet" class="sektion">
+      <p class="etiket">Skrevet af mig</p>
+      <h2>Artikler og anmeldelser</h2>
       <ul class="artikler">
         <li>
-          <span class="type">Artikel</span>
+          <span class="type">Artikel · Tættere På Asien · juni 2025</span>
           <a href="https://ttterepasien.substack.com/p/skakmat-eller-ny-abning-kinas-strategiske" target="_blank" rel="noopener">Skakmat eller remis? Kinas svar på Trumps åbning</a>
-          <span class="kilde">Tættere På Asien · juni 2025</span>
         </li>
         <li>
-          <span class="type">Boganmeldelse</span>
+          <span class="type">Boganmeldelse · Globalnyt · juli 2025</span>
           <a href="https://globalnyt.dk/bog-anbefaling-til-din-sommerferie-et-lynhastihedstog-af-en-bog-om-et-land-som-europa-ikke-kan-undgaa-at-samarbejde-med-i-fremtiden/" target="_blank" rel="noopener">Et "lynhastighedstog" af en bog om et land, som Europa ikke kan undgå at samarbejde med</a>
-          <span class="kilde">Globalnyt · juli 2025</span>
         </li>
       </ul>
-
-      <a class="naeste" href="#book"><span class="zh">下一站</span> Næste station: Book</a>
     </section>
 
-    <!-- ===================== ENDESTATION: BOOK ===================== -->
-    <section id="book" class="station endestation" style="--linje: var(--rød)">
-      <p class="skilt-lille"><span class="zh">终点</span> Endestation · Alle står af her</p>
-      <h2>Book et oplæg</h2>
-      <p class="stor-tekst">
-        Skriv, hvem I er, hvornår det passer, og hvilket oplæg I er nysgerrige på.
-        Så vender jeg hurtigt tilbage.
-      </p>
-      <a class="knap knap-fyldt knap-stor" href="mailto:andersvithner@hotmail.com?subject=Booking%20af%20opl%C3%A6g">andersvithner@hotmail.com</a>
+    <!-- ===================== BOOK (farvet blok) ===================== -->
+    <section id="book" class="blok blok-rød">
+      <div class="sektion book">
+        <h2>Skal vi tage en snak om Kina?</h2>
+        <p class="stor-tekst">Skriv, hvem I er, hvornår det passer, og hvilket oplæg I er nysgerrige på. Så vender jeg hurtigt tilbage.</p>
+        <a class="knap knap-lys" href="mailto:andersvithner@hotmail.com?subject=Booking%20af%20opl%C3%A6g">andersvithner@hotmail.com</a>
+      </div>
     </section>
 
   </main>
 
-  <footer>
-    <span>© <span id="aar"></span> Anders Vithner Holm · 河伟岸</span>
-    <a href="#start">Tilbage til start ↑</a>
+  <footer class="bund">
+    <span>© <span id="aar"></span> Anders Vithner Holm · <span class="zh">河伟岸</span></span>
+    <a href="#">Til toppen ↑</a>
   </footer>
 
+  <script src="nyheder.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
