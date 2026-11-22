@@ -301,3 +301,106 @@ h3 { font-weight: 800; font-size: 23px; line-height: 1.2; letter-spacing: -0.01e
 
 /* Knapper må ikke brække over to linjer */
 .knap-lille { white-space: nowrap; }
+
+/* =========================================================
+   REJSEN: det interaktive Kina-kort
+   ========================================================= */
+.blok-gul { background: var(--gul-lys); color: var(--blæk); }
+.blok-gul .etiket { color: var(--rød); }
+
+.rejsekort {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+}
+
+/* Kortet */
+.kort-flade { position: relative; aspect-ratio: 600 / 480; }
+#kina-kort { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+#kina-kort .nabo { fill: rgba(31, 31, 31, 0.05); stroke: rgba(31, 31, 31, 0.18); stroke-width: 0.8; }
+#kina-kort .kina { fill: #fff; stroke: var(--blæk); stroke-width: 1.6; stroke-linejoin: round; }
+
+/* Prikkerne man kan klikke på */
+#kort-knapper { position: absolute; inset: 0; }
+.prik {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border-radius: 50%;
+  background: var(--rød);
+  border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.2s, background 0.2s;
+}
+/* En blød "puls" rundt om prikken, så man kan se, at den kan klikkes */
+.prik::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2px solid var(--rød);
+  animation: puls 2s ease-out infinite;
+}
+@keyframes puls {
+  0%   { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.prik:hover { transform: scale(1.2); }
+.prik.valgt { background: var(--grøn); transform: scale(1.35); }
+.prik.valgt::before { border-color: var(--grøn); }
+.prik-navn {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 6px);
+  transform: translateX(-50%);
+  font: 700 14px "Schibsted Grotesk", sans-serif;
+  color: var(--blæk);
+  background: rgba(255, 252, 245, 0.9);
+  padding: 1px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.prik.valgt .prik-navn { background: var(--grøn); color: #fff; }
+
+/* Kortet med billede/video til højre */
+.highlight {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px 16px 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+.highlight-medie {
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--blæk);
+  margin-bottom: 16px;
+}
+.highlight-medie video, .highlight-medie img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.highlight-medie video[src*="guangxi"] { object-fit: contain; }   /* den lodrette video vises hel */
+.highlight-sted { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--rød); margin: 0 4px 4px; }
+.highlight h3 { margin: 0 4px 8px; font-size: 26px; }
+.highlight p:not(.highlight-sted) { margin: 0 4px 16px; color: #3b3832; }
+.highlight-pile { display: flex; align-items: center; gap: 12px; margin: 0 4px; }
+.highlight-pile span { font-weight: 700; color: var(--grå); font-size: 15px; }
+.highlight-pile button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--blæk);
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.highlight-pile button:hover { background: var(--blæk); color: #fff; }
+
+@media (max-width: 900px) {
+  .rejsekort { grid-template-columns: 1fr; }
+  .prik-navn { font-size: 12px; }
+}

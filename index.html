@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Anders Vithner Holm · Oplæg om Kina</title>
+  <title>Anders Vithner Holm – Oplægsholder om Kina</title>
   <meta name="description" content="Oplæg om Kina for gymnasier, virksomheder og foreninger – med faglighed fra kinastudier og Udenrigsministeriet og historier fra fire måneder på rejse.">
 
   <!-- Skrifttyper fra Google Fonts -->
@@ -32,7 +32,7 @@
   <section class="hero">
     <div class="hero-tekst">
       <h1>Anders Vithner Holm</h1>
-      <p class="hero-zh"><span class="zh">河伟岸</span> Hé Wěi'àn</p>
+      <p class="hero-zh"><span class="zh">河伟岸</span> – Oplægsholder</p>
       <p class="hero-overskrift">Vil du forstå supermagten i øst?</p>
       <p class="hero-indledning">
         Oplæg om Kina – med fagligheden fra kinastudier og Udenrigsministeriet,
@@ -114,9 +114,37 @@
       <div class="nyheder" id="nyheder-forside"></div>
     </section>
 
-    <!-- ===================== FRA REJSEN ===================== -->
-    <section id="rejsen" class="sektion">
-      <p class="etiket">Fra rejsen</p>
+    <!-- ===================== REJSEN: interaktivt kort ===================== -->
+    <section id="rejsen" class="blok blok-gul">
+      <div class="sektion">
+        <p class="etiket">Min rejse</p>
+        <h2>4 måneders solo backpacking i Kina</h2>
+        <p class="sektion-intro">Se nogle af mine highlights fra rejsen – klik på et sted på kortet for at få det vist.</p>
+
+        <div class="rejsekort">
+          <div class="kort-flade">
+            <svg id="kina-kort" role="img" aria-label="Kort over Kina med steder fra rejsen"></svg>
+            <div id="kort-knapper"></div>
+          </div>
+
+          <article class="highlight" id="highlight" aria-live="polite">
+            <div class="highlight-medie" id="highlight-medie"></div>
+            <p class="highlight-sted" id="highlight-sted"></p>
+            <h3 id="highlight-titel"></h3>
+            <p id="highlight-tekst"></p>
+            <div class="highlight-pile">
+              <button type="button" id="forrige" aria-label="Forrige sted">←</button>
+              <span id="highlight-nr"></span>
+              <button type="button" id="naeste" aria-label="Næste sted">→</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FLERE BILLEDER ===================== -->
+    <section id="billeder" class="sektion">
+      <p class="etiket">Flere billeder</p>
       <h2>Fire måneder, mange tog, endnu flere dumplings</h2>
 
       <div class="galleri">
@@ -183,7 +211,13 @@
     <a href="#">Til toppen ↑</a>
   </footer>
 
+  <!-- Værktøjer til at tegne Kina-kortet (d3-geo + TopoJSON) -->
+  <script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+
   <script src="nyheder.js"></script>
+  <script src="rejse.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
