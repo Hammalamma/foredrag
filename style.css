@@ -1,0 +1,419 @@
+/* =========================================================
+   STYLE.CSS – udseendet: et kinesisk metrokort
+   ========================================================= */
+
+:root {
+  /* Papir og blæk */
+  --papir: #f6f1e7;
+  --blæk: #161616;
+  --grå: #6b6559;
+
+  /* Metrolinjernes farver */
+  --rød:   #d7392b;
+  --blå:   #1f5fa8;
+  --gul:   #f2b705;
+  --grøn:  #1f9a6b;
+  --lilla: #7b3f8c;
+
+  --linjebredde: 10px;
+  --kant: clamp(16px, 4vw, 56px);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+
+body {
+  margin: 0;
+  background: var(--papir);
+  color: var(--blæk);
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+img { max-width: 100%; display: block; }
+
+.zh, .kinesisk, .zh-stor, .metro-logo {
+  font-family: "Noto Sans SC", "PingFang SC", sans-serif;
+}
+
+/* ---------- METROLINJEN ØVERST ---------- */
+.metro {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 14px var(--kant);
+  background: var(--papir);
+  border-bottom: 2px solid var(--blæk);
+}
+.metro-logo {
+  font-weight: 900;
+  font-size: 20px;
+  color: var(--papir);
+  background: var(--rød);
+  padding: 4px 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.metro-linje {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex: 1;
+  position: relative;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.metro-linje::-webkit-scrollbar { display: none; }
+.metro-linje li { flex: 1; min-width: 72px; position: relative; }
+/* Selve linjen mellem stationerne */
+.metro-linje li::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: var(--rød);
+}
+.metro-linje li:first-child::before { left: 50%; }
+.metro-linje li:last-child::before  { right: 50%; }
+.metro-linje a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--blæk);
+  text-decoration: none;
+}
+.stop {
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: var(--papir);
+  border: 4px solid var(--blæk);
+  transition: transform 0.2s, background 0.2s;
+}
+.metro-linje a:hover .stop { transform: scale(1.2); }
+/* "Du er her": den station, man er ved lige nu */
+.metro-linje a.her .stop { background: var(--rød); border-color: var(--blæk); transform: scale(1.3); }
+.metro-linje a.her { font-weight: 600; }
+
+/* ---------- STATIONERNE (sektionerne) ---------- */
+main { padding: 0 var(--kant); }
+
+.station {
+  position: relative;
+  display: flow-root;
+  border-left: var(--linjebredde) solid var(--linje);
+  padding: 72px 0 72px clamp(28px, 5vw, 72px);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+/* Stationsprikken på linjen */
+.station::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--linjebredde) / -2 - 14px);
+  top: 76px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--papir);
+  border: 6px solid var(--blæk);
+}
+
+.skilt-lille {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--grå);
+  margin: 0 0 12px;
+}
+
+h2 {
+  font-stretch: 125%;
+  font-weight: 900;
+  font-size: clamp(40px, 7vw, 88px);
+  line-height: 0.95;
+  text-transform: uppercase;
+  margin: 0 0 16px;
+}
+h3 { font-weight: 800; font-size: 24px; line-height: 1.15; margin: 0 0 10px; }
+
+.sektion-intro { font-size: 22px; color: var(--grå); margin: 0 0 40px; }
+.stor-tekst { font-size: clamp(22px, 2.6vw, 30px); line-height: 1.35; max-width: 780px; }
+
+/* "Næste station"-skiltet mellem sektionerne */
+.naeste {
+  display: inline-block;
+  margin-top: 56px;
+  background: var(--blæk);
+  color: var(--papir);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  padding: 8px 14px;
+}
+.naeste .zh { font-size: 15px; margin-right: 8px; letter-spacing: 0.15em; }
+.naeste:hover { background: var(--rød); }
+
+/* ---------- STATION 01: START ---------- */
+#start {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+  padding-top: 64px;
+}
+.navn {
+  font-stretch: 125%;
+  font-weight: 900;
+  font-size: clamp(52px, 8.5vw, 124px);
+  line-height: 0.88;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  margin: 0 0 24px;
+}
+/* Stationsskiltet med det kinesiske navn */
+.stationsskilt {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--rød);
+  color: var(--papir);
+  padding: 10px 22px 8px;
+  border: 3px solid var(--blæk);
+  box-shadow: 6px 6px 0 var(--blæk);
+  margin-bottom: 32px;
+  transform: rotate(-2deg);
+}
+.kinesisk { font-weight: 900; font-size: 44px; line-height: 1; letter-spacing: 0.2em; margin-right: -0.2em; }
+.pinyin { font-family: "IBM Plex Mono", monospace; font-size: 14px; letter-spacing: 0.15em; margin-top: 6px; }
+
+.overskrift { font-weight: 800; font-size: clamp(26px, 3vw, 38px); line-height: 1.1; margin: 0 0 12px; }
+.indledning { font-size: 20px; color: var(--grå); max-width: 520px; margin: 0 0 32px; }
+
+/* Knapper */
+.knapper { display: flex; flex-wrap: wrap; gap: 12px; }
+.knap {
+  display: inline-block;
+  font-weight: 800;
+  font-size: 17px;
+  text-decoration: none;
+  color: var(--blæk);
+  border: 3px solid var(--blæk);
+  padding: 12px 22px;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.knap:hover { transform: translate(-3px, -3px); box-shadow: 4px 4px 0 var(--blæk); }
+.knap-fyldt { background: var(--blæk); color: var(--papir); }
+.knap-fyldt:hover { background: var(--rød); }
+.knap-stor { font-size: clamp(18px, 2.5vw, 28px); padding: 18px 28px; margin-top: 16px; word-break: break-all; }
+
+/* ---------- POLAROIDS ---------- */
+.polaroid {
+  margin: 0;
+  background: #fff;
+  padding: 12px 12px 16px;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.08), 0 12px 30px rgba(0,0,0,0.12);
+  position: relative;
+  transition: transform 0.25s;
+}
+/* Et stykke tape øverst */
+.polaroid::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 90px;
+  height: 26px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(242, 183, 5, 0.55);
+}
+.polaroid img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+.polaroid figcaption {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  line-height: 1.4;
+  margin-top: 12px;
+  color: var(--blæk);
+}
+.portraet { transform: rotate(2.5deg); max-width: 420px; justify-self: end; }
+.portraet img { aspect-ratio: 4 / 5; object-position: center 20%; }
+.polaroid:hover { transform: rotate(0deg) scale(1.02); }
+
+/* ---------- STATION 02: OPLÆG (billetter) ---------- */
+.billetter {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.billet {
+  position: relative;
+  background: #fff;
+  border: 3px solid var(--blæk);
+  padding: 28px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+/* Farvet stribe i toppen, som på en billet */
+.billet::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 10px;
+  background: var(--farve);
+}
+.billet:hover { transform: translateY(-6px); box-shadow: 8px 8px 0 var(--farve); }
+.linjenummer {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--farve);
+  color: var(--blæk);
+  font-weight: 900;
+  font-size: 26px;
+  border: 3px solid var(--blæk);
+  margin: 6px 0 18px;
+}
+.billet p { margin: 0 0 20px; color: #333; flex: 1; }
+.billet-link {
+  font-weight: 800;
+  color: var(--blæk);
+  text-decoration: none;
+  border-top: 2px dashed var(--blæk);   /* stiplet linje, som hvor man river billetten af */
+  padding-top: 14px;
+}
+.billet-link:hover { color: var(--rød); }
+.maalgruppe {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 32px 0 0;
+}
+
+/* ---------- STATION 03: OM MIG ---------- */
+.om-tekst { max-width: 780px; }
+.om-tekst p:not(.stor-tekst) { color: #333; }
+.tal {
+  list-style: none;
+  padding: 0;
+  margin: 40px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 3px solid var(--blæk);
+}
+.tal li { padding: 20px 20px 0 0; }
+.tal li + li { border-left: 3px solid var(--blæk); padding-left: 20px; }
+.tal b {
+  display: block;
+  font-stretch: 125%;
+  font-weight: 900;
+  font-size: clamp(48px, 7vw, 88px);
+  line-height: 1;
+}
+.tal span { font-family: "IBM Plex Mono", monospace; font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* ---------- STATION 04: REJSEN ---------- */
+.galleri {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  padding-top: 12px;
+}
+/* Hver polaroid hælder lidt forskelligt, som hvis de var sat op på en væg */
+.galleri .polaroid:nth-child(1) { transform: rotate(-2deg); }
+.galleri .polaroid:nth-child(2) { transform: rotate(1.5deg) translateY(14px); }
+.galleri .polaroid:nth-child(3) { transform: rotate(-1deg); }
+.galleri .polaroid:nth-child(4) { transform: rotate(2deg) translateY(10px); }
+.galleri .polaroid:hover { transform: rotate(0) scale(1.04); z-index: 2; }
+
+.video-kort {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-top: 64px;
+  background: var(--blæk);
+  color: var(--papir);
+  padding: 28px 32px;
+  max-width: 860px;
+}
+.zh-stor { font-size: clamp(32px, 5vw, 56px); font-weight: 900; color: var(--gul); white-space: nowrap; }
+.video-kort p { margin: 0; color: #ccc; }
+
+/* ---------- STATION 05: SKREVET ---------- */
+.artikler { list-style: none; padding: 0; margin: 0; max-width: 860px; }
+.artikler li {
+  display: grid;
+  grid-template-columns: 140px 1fr auto;
+  gap: 16px;
+  align-items: baseline;
+  padding: 18px 0;
+  border-bottom: 2px solid var(--blæk);
+}
+.artikler .type { font-family: "IBM Plex Mono", monospace; font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--lilla); font-weight: 600; }
+.artikler a { font-weight: 800; font-size: 22px; color: var(--blæk); text-decoration: none; }
+.artikler a:hover { color: var(--lilla); }
+.artikler .kilde { color: var(--grå); font-size: 15px; }
+
+/* ---------- ENDESTATION ---------- */
+.endestation::before { background: var(--rød); width: 36px; height: 36px; left: calc(var(--linjebredde) / -2 - 18px); }
+.endestation { padding-bottom: 96px; }
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 24px var(--kant);
+  border-top: 2px solid var(--blæk);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+}
+footer a { color: var(--blæk); }
+
+/* ---------- MOBIL ---------- */
+@media (max-width: 900px) {
+  #start { grid-template-columns: 1fr; }
+  .portraet { justify-self: start; max-width: 340px; }
+  .billetter { grid-template-columns: 1fr; }
+  .galleri { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  .metro { gap: 12px; }
+  .metro-logo { font-size: 16px; }
+  .metro-linje li { min-width: 64px; }
+  .metro-linje a { font-size: 10px; }
+  .station { padding: 56px 0 56px 24px; --linjebredde: 8px; }
+  .station::before { top: 60px; }
+  .tal { grid-template-columns: 1fr; }
+  .tal li + li { border-left: none; border-top: 3px solid var(--blæk); padding-left: 0; }
+  .galleri { grid-template-columns: 1fr; }
+  .video-kort { flex-direction: column; align-items: flex-start; }
+  .artikler li { grid-template-columns: 1fr; gap: 4px; }
+}
+
+/* På forsiden står "Næste station" under begge kolonner */
+#start .naeste { grid-column: 1 / -1; justify-self: start; margin-top: 8px; }
+@media (max-width: 600px) {
+  .station { padding-left: 34px; }
+}
