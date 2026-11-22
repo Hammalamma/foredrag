@@ -440,3 +440,6 @@ footer a { color: var(--blæk); }
   transition: transform 0.15s;
 }
 .video-links a:hover { transform: rotate(-2deg) scale(1.05); }
+
+/* De skæve polaroids må ikke skubbe siden ud til siden på mobil */
+main { overflow-x: clip; }
