@@ -11,8 +11,8 @@ const steder = [
     navn: "Guangxi",
     sted: "Vestlige Guangxi",
     lon: 106.4, lat: 23.1,
-    titel: "Aftensmad i en lille landsbyen på 200 indbyggere i det vestlige Guangxi",
-    tekst: "Lærte et simpelt drukspil hvor man skal drikke hvis modstanderen gætter det samlede antal fingre rigtigt - jeg tabte stort",
+    titel: "Aftensmad i en lille landsby på 200 indbyggere i det vestlige Guangxi",
+    tekst: "Lærte et simpelt drukspil, hvor man skal drikke hvis modstanderen gætter det samlede antal fingre rigtigt - jeg tabte stort.",
     type: "video", fil: "rejse/guangxi.mp4", plakat: "rejse/guangxi-plakat.jpg"
   },
   {
@@ -27,7 +27,7 @@ const steder = [
     navn: "Xinjiang",
     sted: "Xinjiang",
     lon: 87.6, lat: 42.5,
-    titel: "Røde bjerge fra luften - en anden side af den berygtede Xinjiang provins",
+    titel: "Røde bjerge fra luften - en anden side af den berygtede Xinjiang-provins",
     tekst: "Kinas største region føles næsten som et andet land.",
     type: "video", fil: "rejse/xinjiang.mp4", plakat: "rejse/xinjiang-plakat.jpg"
   },
@@ -36,7 +36,7 @@ const steder = [
     sted: "Shaanxi",
     lon: 109.5, lat: 36.6,
     titel: "Historietime i Shaanxi",
-    tekst: "Her er partiets fortid stadig en vigtig del af fortællingen om Kina i dag. Jeg gav honnør – kan i genkende kammeraten på billedet?"
+    tekst: "Her er partiets fortid stadig en vigtig del af fortællingen om Kina i dag. Jeg gav honnør – kan I genkende kammeraten på billedet?",
     type: "billede", fil: "rejse/shaanxi.jpg"
   },
   {
