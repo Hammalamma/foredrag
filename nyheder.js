@@ -10,10 +10,17 @@
 
 const nyheder = [
   {
+    dato: "November 2026",
+    titel: "Oplæg for Stenhus Gymnasium om Kinas nye femårsplan",
+    tekst: "Sammen med Amalie Sofie Niegel holdt jeg et helt nyt oplæg for tre 3.g-klasser om Kinas 15. femårsplan, og hvordan den også påvirker Europa og Danmark. Skal vi tage imod billige kinesiske elbiler og AI-modeller? Målet var ikke at give svarene, men at skabe nysgerrighed.",
+    link: "https://www.linkedin.com/feed/update/urn:li:activity:7529156548506337280/",
+    linkTekst: "Læs opslaget på LinkedIn"
+  },
+  {
     dato: "September 2026",
     titel: "Nu kan du booke mig til oplæg om Kina",
     tekst: "Efter fire måneders rejse i Kina, en bachelor i kinastudier og næsten to år i Udenrigsministeriet er jeg nu freelanceoplægsholder. Har du en klasse, et team eller en forening, der er nysgerrig på Kina? Så skriv endelig.",
-    link: "",                   // link til opslaget på LinkedIn (kan stå tomt)
+    link: "https://www.linkedin.com/feed/update/urn:li:activity:7504939513052426240/",
     linkTekst: "Læs opslaget på LinkedIn"
   },
   {
